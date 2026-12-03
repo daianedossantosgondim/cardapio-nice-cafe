@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cardápio NICE CAFÉ · Delivery</title>
-<meta name="description" content="Cardápio do delivery do NICE CAFÉ: macarrão no pote de 500 g e Arroz Biro Biro. Peça pelo WhatsApp. Segundas, quartas e sextas, das 16h às 23h.">
+<meta name="description" content="Delivery do NICE CAFÉ em Patos de Minas: almoço de segunda a sexta a partir das 10h (marmitex P R$ 10, M R$ 15) e massas no pote de 500 g às segundas, quartas e sextas, das 16h às 23h. Peça pelo WhatsApp.">
 <meta name="theme-color" content="#120C08">
 <meta property="og:title" content="NICE CAFÉ · Delivery">
 <meta property="og:description" content="Sabor de verdade, no conforto da sua casa. Peça pelo WhatsApp.">
@@ -131,6 +131,43 @@ footer{margin-top:28px;color:var(--muted);font-size:.82rem;text-align:center}
 .xadrez{height:14px;border-radius:4px;opacity:.55;width:min(320px,80%);
   background:repeating-conic-gradient(var(--accent) 0 25%,transparent 0 50%) 0 0/14px 14px}
 .hero{box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 80px rgba(232,105,42,.12)}
+/* turnos */
+.turnos-hero{display:grid;gap:8px}
+.th{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;text-decoration:none;color:var(--ink);
+  background:rgba(255,240,220,.04);border:1px solid var(--line);border-radius:14px;padding:10px 12px;transition:border-color .2s}
+.th:hover{border-color:var(--accent)}
+.th-nome{font-family:var(--display);font-weight:700;font-size:1rem}
+.th-quando{grid-column:1;font-size:.8rem;color:var(--muted)}
+.pill{grid-column:2;grid-row:1 / span 2;font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:4px 10px;white-space:nowrap;
+  background:var(--surface-2);color:var(--muted);border:1px solid var(--line)}
+.pill.on{background:rgba(143,203,126,.14);color:var(--ok);border-color:rgba(143,203,126,.5)}
+.turno{padding-top:30px;scroll-margin-top:16px}
+.turno-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;
+  border-bottom:1px solid var(--line);padding-bottom:12px}
+.turno-head h2{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(1.4rem,5vw,1.9rem);letter-spacing:.02em}
+.turno-head p{margin:2px 0 0;color:var(--muted);font-size:.88rem}
+.turno-head .pill{grid-row:auto;font-size:.76rem;padding:6px 12px}
+.turno.fechado .turno-corpo{opacity:.42;filter:grayscale(.85);pointer-events:none;user-select:none}
+.aviso-fechado{margin:14px 0 0;padding:12px 14px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);font-size:.9rem}
+.turno:not(.fechado) .aviso-fechado{display:none}
+/* almoço */
+.almoco{display:grid;grid-template-columns:1fr;background:var(--surface);border:1px solid var(--accent);border-radius:22px;overflow:hidden;
+  box-shadow:0 0 0 1px var(--accent),0 16px 40px rgba(201,138,75,.16)}
+@media (min-width:720px){.almoco{grid-template-columns:1.1fr 1fr}}
+.almoco .foto{aspect-ratio:auto;min-height:240px;height:100%}
+.almoco .foto img{position:absolute;inset:0}
+.almoco-info{display:grid;gap:14px;padding:20px;min-width:0;align-content:center}
+.almoco-info h4{margin:0;font-family:var(--display);font-weight:700;font-size:1.3rem}
+.almoco-info .caps{font-size:.68rem;color:var(--accent-hi)}
+.itens-dia{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.itens-dia li{display:flex;gap:10px;align-items:baseline;font-size:.95rem}
+.itens-dia li::before{content:"";flex:none;width:3px;height:14px;border-radius:2px;background:var(--accent);transform:translateY(2px)}
+.opcoes{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.opcao{display:grid;gap:8px;justify-items:center;text-align:center;border:1px solid var(--accent);border-radius:16px;padding:12px 10px;background:rgba(201,138,75,.06)}
+.opcao b{font-family:var(--display);font-size:.95rem}
+.opcao .valor{font-family:var(--display);font-weight:700;font-size:1.6rem;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.opcao .valor small{font-size:.8rem;color:var(--accent-hi);margin-right:3px}
+.opcao .add{width:100%;justify-content:center}
 /* faixa animada */
 .faixa{overflow:hidden;border:1px solid var(--line);background:var(--soft);margin:18px 0 4px;border-radius:12px}
 .faixa div{display:flex;gap:40px;width:max-content;padding:9px 0;font-family:var(--display);font-weight:600;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-hi);white-space:nowrap}
@@ -206,6 +243,8 @@ footer{margin-top:28px;color:var(--muted);font-size:.82rem;text-align:center}
 .escolha label{flex:1 1 140px;min-width:0;white-space:nowrap;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;font-size:.9rem;font-variant-numeric:tabular-nums}
 .escolha input{accent-color:var(--accent)}
 .dica{color:var(--muted);font-size:.84rem;margin:10px 0 0}
+.total-ped{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:12px;margin-bottom:10px}
+.total-ped b{font-family:var(--display);font-size:1.3rem;color:var(--accent-hi);font-variant-numeric:tabular-nums}
 .limpar{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;padding:6px 0}
 </style>
 
@@ -220,18 +259,14 @@ footer{margin-top:28px;color:var(--muted);font-size:.82rem;text-align:center}
       <span class="eyebrow">🔥 Comida mineira de verdade</span>
       <p class="slogan caps">Sabor de verdade,<br>no conforto da <em>sua casa.</em></p>
       <div class="regua"></div>
-      <div class="dlv">
-        <h2>DELIVERY</h2>
-        <p class="caps">Segundas, quartas e sextas</p>
+      <div class="dlv"><h2>DELIVERY</h2></div>
+      <div class="turnos-hero">
+        <a class="th" href="#turno-almoco" data-servico="almoco"><span class="th-nome">Almoço</span><span class="th-quando">Segunda a sexta · a partir das 10h</span><span class="pill" data-pill="almoco"></span></a>
+        <a class="th" href="#turno-noite" data-servico="noite"><span class="th-nome">Massas e arroz</span><span class="th-quando">Segunda, quarta e sexta · 16h às 23h</span><span class="pill" data-pill="noite"></span></a>
       </div>
-      <span class="hora">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-        DAS 16H ÀS 23H
-      </span>
       <span class="taxa"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M9 17h6l2-6h-5l-2-4H6M15 7h3l2 4"/></svg><span><b>Somente delivery</b> · taxa de entrega de acordo com o bairro</span></span>
-      <span class="status" id="status"><i></i><span id="status-txt">Confira o horário</span></span>
       <a class="end" href="https://www.google.com/maps/search/?api=1&query=Rua%20General%20Os%C3%B3rio%2C%20224%2C%20Patos%20de%20Minas%20-%20MG" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg><span><b>Rua General Osório, 224</b><small>Centro · próximo à Av. Getúlio Vargas · Patos de Minas</small></span></a>
-      <div class="ctas"><a class="cta" id="cta-zap" target="_blank" rel="noopener"></a><a class="ver" href="#macarrao">Ver cardápio ↓</a></div>
+      <div class="ctas"><a class="cta" id="cta-zap" target="_blank" rel="noopener"></a><a class="ver" href="#cardapio">Ver cardápio ↓</a></div>
     </div>
     <div class="hero-foto">
       <img src="destaque-carbonara.jpg" alt="Garfo enrolando macarrão carbonara com bacon crocante">
@@ -274,9 +309,22 @@ const LOJA = {
   abre: 16, fecha: 23,      // horas
   fuso: "America/Sao_Paulo"
 };
+const SERVICOS = {
+  almoco: { titulo:"Almoço", quando:"Segunda a sexta · a partir das 10h", dias:[1,2,3,4,5], abre:"10h" },
+  noite:  { titulo:"Massas e arroz", quando:"Segunda, quarta e sexta · das 16h às 23h", dias:[1,3,5], abre:"16h" }
+};
 const CARDAPIO = [
   {
-    id:"macarrao", nome:"Macarrão", formato:"Pote de 500 g", descricao:"Massa feita na hora, no capricho mineiro, e entregue quentinha no pote de 500 g.",
+    id:"almoco", servico:"almoco", tipo:"almoco", nome:"Cardápio do dia", foto:"marmitex-dia.jpg",
+    // troque os itens abaixo todo dia
+    hoje:["Arroz branco","Feijão de caldo","Macarrão com extrato","Bife suíno acebolado","Salada de cenoura com chuchu ao alho"],
+    pratos:[
+      { id:"marmitex-p", nome:"Marmitex P", desc:"Marmitex pequena com o cardápio do dia.", preco:10, foto:"marmitex-dia.jpg" },
+      { id:"marmitex-m", nome:"Marmitex M", desc:"Marmitex média com o cardápio do dia.",   preco:15, foto:"marmitex-dia.jpg" }
+    ]
+  },
+  {
+    id:"macarrao", servico:"noite", nome:"Macarrão", formato:"Pote de 500 g", descricao:"Massa feita na hora, no capricho mineiro, e entregue quentinha no pote de 500 g.",
     pratos:[
       { id:"carbonara",   nome:"Carbonara",        desc:"Massa com bacon crocante, gema, parmesão e pimenta-do-reino.", preco:null, foto:"prato-carbonara.jpg", selo:"🔥 Destaque" },
       { id:"amatriciana", nome:"All'Amatriciana",  desc:"Molho de tomate com bacon, cebola, um toque de pimenta e queijo ralado.", preco:null, foto:"prato-amatriciana.jpg" },
@@ -284,7 +332,7 @@ const CARDAPIO = [
     ]
   },
   {
-    id:"arroz", nome:"Arroz", descricao:"Arroz caprichado, daqueles de comer rezando.",
+    id:"arroz", servico:"noite", nome:"Arroz", descricao:"Arroz caprichado, daqueles de comer rezando.",
     pratos:[
       { id:"biro-biro", nome:"Arroz Biro Biro", desc:"Arroz com bacon, ovos, cebola, batata palha e cheiro-verde.", preco:null, foto:"prato-biro-biro.jpg" }
     ]
@@ -300,23 +348,18 @@ const fmtNum=w=>`(${w.ddd}) ${w.numero[0]} ${w.numero.slice(1,5)}-${w.numero.sli
 const zapLink=(w,txt)=>`https://wa.me/55${w.ddd}${w.numero}${txt?"?text="+encodeURIComponent(txt):""}`;
 const ZAP_ICO=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></svg>`;
 
-/* ---------- aberto ou fechado ---------- */
-(function(){
-  try{
-    const partes=new Intl.DateTimeFormat("en-US",{timeZone:LOJA.fuso,weekday:"short",hour:"numeric",hour12:false}).formatToParts(new Date());
-    const dia=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(partes.find(x=>x.type==="weekday").value);
-    const hora=parseInt(partes.find(x=>x.type==="hour").value,10)%24;
-    const nomes=["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
-    const el=document.getElementById("status"),t=document.getElementById("status-txt");
-    if(LOJA.dias.includes(dia)&&hora>=LOJA.abre&&hora<LOJA.fecha){el.classList.add("aberto");t.innerHTML=`Aberto agora <small>até ${LOJA.fecha}h</small>`;return}
-    let d=dia,hoje=true;for(let i=0;i<8;i++){if(LOJA.dias.includes(d)&&(!hoje||hora<LOJA.abre))break;d=(d+1)%7;hoje=false}
-    t.innerHTML=`Fechado agora <small>· abre ${d===dia&&hora<LOJA.abre?"hoje":nomes[d]} às ${LOJA.abre}h</small>`;
-  }catch(e){}
-})();
+/* ---------- dias de cada serviço ---------- */
+const NOMES_DIA=["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
+let HOJE=new Date().getDay();
+try{const w=new Intl.DateTimeFormat("en-US",{timeZone:LOJA.fuso,weekday:"short"}).format(new Date());HOJE=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(w)}catch(e){}
+const ativo=k=>SERVICOS[k].dias.includes(HOJE);
+function proximoDia(k){for(let i=1;i<=7;i++){const d=(HOJE+i)%7;if(SERVICOS[k].dias.includes(d))return i===1?"amanhã":NOMES_DIA[d]}return""}
+const pillTxt=k=>ativo(k)?`Hoje tem · ${SERVICOS[k].abre}`:`Volta ${proximoDia(k)}`;
+document.querySelectorAll("[data-pill]").forEach(el=>{const k=el.dataset.pill;el.textContent=pillTxt(k);el.classList.toggle("on",ativo(k))});
 
 /* ---------- seleção (fica só neste aparelho) ---------- */
 let sel={};try{sel=JSON.parse(localStorage.getItem("nice-pedido")||"{}")||{}}catch(e){sel={}}
-Object.keys(sel).forEach(k=>{if(!PRATOS[k])delete sel[k]});
+Object.keys(sel).forEach(k=>{if(!PRATOS[k]||!ativo(PRATOS[k].cat.servico))delete sel[k]});
 let obs="";try{obs=localStorage.getItem("nice-obs")||""}catch(e){}
 function salvar(){try{localStorage.setItem("nice-pedido",JSON.stringify(sel));localStorage.setItem("nice-obs",obs)}catch(e){}}
 function mudar(id,d){sel[id]=Math.max(0,(sel[id]||0)+d);if(!sel[id])delete sel[id];salvar();atualizar()}
@@ -327,18 +370,16 @@ function atualizar(){
   document.querySelectorAll(".mais").forEach(b=>{const n=sel[b.dataset.id]||0;b.classList.toggle("tem",!!n);b.textContent=n?`✓ ${n} no pedido`:"Adicionar";b.setAttribute("aria-label",n?`${n} no pedido, adicionar mais um`:"Adicionar ao pedido")});
   document.getElementById("fab").hidden=!!qt;
 }
+function totalPedido(){const ks=Object.keys(sel);if(!ks.length||ks.some(k=>PRATOS[k].preco==null))return null;return ks.reduce((t,k)=>t+sel[k]*PRATOS[k].preco,0)}
 function textoPedido(){
-  const linhas=Object.keys(sel).map(k=>{const p=PRATOS[k];return`• ${sel[k]}x ${p.cat.formato?p.nome+" ("+p.cat.formato.toLowerCase()+")":p.nome}`});
-  return`Olá, NICE CAFÉ! Quero fazer um pedido:\n${linhas.join("\n")}${obs.trim()?`\n\nObservações: ${obs.trim()}`:""}`;
+  const linhas=Object.keys(sel).map(k=>{const p=PRATOS[k];return`• ${sel[k]}x ${p.cat.formato?p.nome+" ("+p.cat.formato.toLowerCase()+")":p.nome}${p.preco!=null?" – "+brl(p.preco*sel[k]):""}`});
+  const tot=totalPedido();
+  return`Olá, NICE CAFÉ! Quero fazer um pedido:\n${linhas.join("\n")}${tot!=null?`\nTotal: ${brl(tot)} + taxa de entrega`:""}${obs.trim()?`\n\nObservações: ${obs.trim()}`:""}`;
 }
 
 /* ---------- montar ---------- */
 const main=document.getElementById("cardapio");
-main.innerHTML=CARDAPIO.map(c=>`
-  <section id="${c.id}" aria-labelledby="t-${c.id}">
-    <div class="cat-head"><h3 class="cat" id="t-${c.id}">${esc(c.nome)}</h3>${c.formato?`<span class="formato">${esc(c.formato)}</span>`:""}</div>
-    ${c.descricao?`<p class="cat-desc">${esc(c.descricao)}</p>`:""}
-    <div class="grade${c.pratos.length===1?" um":""}">${c.pratos.map((p,i)=>`
+function cardHTML(p,i){return`
       <div class="card${p.selo?" destaque":""}" role="button" tabindex="0" data-id="${p.id}" style="animation-delay:${i*70}ms" aria-label="Ver ${esc(p.nome)}">
         <div class="foto">${p.selo?`<span class="selo">${esc(p.selo)}</span>`:""}<img src="${esc(p.foto)}" alt="${esc(p.nome)}" loading="lazy"></div>
         <div class="info">
@@ -346,9 +387,35 @@ main.innerHTML=CARDAPIO.map(c=>`
           <p class="desc">${esc(p.desc)}</p>
           <div class="rodape-card">${precoHTML(p)}<button class="add mais" data-id="${p.id}" type="button">Adicionar</button></div>
         </div>
-      </div>`).join("")}
+      </div>`}
+function almocoHTML(c){return`
+  <section id="${c.id}" aria-labelledby="t-${c.id}">
+    <div class="almoco">
+      <div class="foto"><span class="selo">🍛 Comida caseira</span><img src="${esc(c.foto)}" alt="Prato do dia: ${esc(c.hoje.join(", "))}" loading="lazy"></div>
+      <div class="almoco-info">
+        <div><span class="caps">Comida caseira fresquinha</span><h4 id="t-${c.id}">${esc(c.nome)}</h4></div>
+        <ul class="itens-dia">${c.hoje.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+        <div class="opcoes">${c.pratos.map(p=>`
+          <div class="opcao"><b>${esc(p.nome)}</b><span class="valor"><small>R$</small>${p.preco.toFixed(2).replace(".",",")}</span>
+          <button class="add mais" data-id="${p.id}" type="button">Adicionar</button></div>`).join("")}
+        </div>
+      </div>
     </div>
-  </section>`).join("");
+  </section>`}
+function catHTML(c){return`
+  <section id="${c.id}" aria-labelledby="t-${c.id}">
+    <div class="cat-head"><h3 class="cat" id="t-${c.id}">${esc(c.nome)}</h3>${c.formato?`<span class="formato">${esc(c.formato)}</span>`:""}</div>
+    ${c.descricao?`<p class="cat-desc">${esc(c.descricao)}</p>`:""}
+    <div class="grade${c.pratos.length===1?" um":""}">${c.pratos.map(cardHTML).join("")}</div>
+  </section>`}
+main.innerHTML=Object.keys(SERVICOS).map(k=>{const sv=SERVICOS[k];const on=ativo(k);return`
+  <div class="turno${on?"":" fechado"}" id="turno-${k}">
+    <div class="turno-head"><div><h2>${esc(sv.titulo)}</h2><p>${esc(sv.quando)}</p></div><span class="pill${on?" on":""}">${pillTxt(k)}</span></div>
+    <p class="aviso-fechado">Hoje é ${NOMES_DIA[HOJE]} e não tem ${esc(sv.titulo.toLowerCase())}. Volta ${proximoDia(k)}${k==="almoco"?" a partir das 10h":" às 16h"}.</p>
+    <div class="turno-corpo">${CARDAPIO.filter(c=>c.servico===k).map(c=>c.tipo==="almoco"?almocoHTML(c):catHTML(c)).join("")}</div>
+  </div>`}).join("");
+main.querySelectorAll(".turno.fechado button").forEach(b=>{b.disabled=true;b.tabIndex=-1});
+main.querySelectorAll(".turno.fechado .card").forEach(c=>{c.tabIndex=-1;c.setAttribute("aria-disabled","true")});
 
 /* ---------- painel ---------- */
 const painel=document.getElementById("painel"),fundo=document.getElementById("fundo");let voltar=null;
@@ -385,6 +452,7 @@ function abrirPedido(){
       <img class="mini" src="${esc(p.foto)}" alt="">
       <div><div class="n">${esc(p.nome)}</div><div class="v">${p.cat.formato?esc(p.cat.formato):""}</div></div>
       <div class="qtd"><button type="button" data-d="-1" data-k="${k}" aria-label="Tirar um">−</button><output>${sel[k]}</output><button type="button" data-d="1" data-k="${k}" aria-label="Mais um">+</button></div></li>`}).join("")}</ul>
+    ${totalPedido()!=null?`<div class="total-ped"><span>Total</span><b>${brl(totalPedido())}</b></div><p class="dica" style="margin:-6px 0 12px">Mais a taxa de entrega, que depende do bairro.</p>`:""}
     <div class="campo"><label for="obs">Observações (endereço, troco, sem cebola...)</label><textarea id="obs" rows="2">${esc(obs)}</textarea></div>
     ${LOJA.whatsapp.length<2?"":`<div class="escolha" role="radiogroup" aria-label="Enviar para">${LOJA.whatsapp.map((w,i)=>`<label><input type="radio" name="zap" value="${i}" ${i===numEscolhido?"checked":""}> ${fmtNum(w)}</label>`).join("")}</div>`}
     <a class="btn zap" id="enviar" target="_blank" rel="noopener">${ZAP_ICO} Enviar pedido pelo WhatsApp</a>
@@ -405,7 +473,7 @@ const SAUDACAO="Olá, NICE CAFÉ! Vim pelo cardápio digital e quero fazer um pe
 const cta=document.getElementById("cta-zap");cta.href=zapLink(LOJA.whatsapp[0],SAUDACAO);cta.innerHTML=ZAP_ICO+"Peça agora no WhatsApp";
 document.getElementById("ctas-zap").innerHTML=LOJA.whatsapp.map(w=>`<a class="cta" href="${zapLink(w,SAUDACAO)}" target="_blank" rel="noopener">${ZAP_ICO}${w.ddd} ${w.numero.slice(0,5)}-${w.numero.slice(5)}</a>`).join("");
 const fab=document.getElementById("fab");fab.href=cta.href;fab.innerHTML=ZAP_ICO;
-const itensFaixa=["🔥 Delivery <b>segunda, quarta e sexta</b>","Das <b>16h às 23h</b>","Macarrão no <b>pote de 500 g</b>","<b>Carbonara</b> · <b>Amatriciana</b> · <b>Alfredo</b> · <b>Biro Biro</b>","Feito no <b>capricho mineiro</b>","Chega <b>quentinho</b> na sua casa","Peça pelo <b>WhatsApp</b>"];
+const itensFaixa=["🍛 Almoço de <b>segunda a sexta</b>, a partir das <b>10h</b>","Marmitex P <b>R$ 10</b> · M <b>R$ 15</b>","🔥 Massas <b>segunda, quarta e sexta</b>","Das <b>16h às 23h</b>","Macarrão no <b>pote de 500 g</b>","Somente <b>delivery</b>","Peça pelo <b>WhatsApp</b>"];
 document.getElementById("faixa").innerHTML=[...itensFaixa,...itensFaixa].map(t=>`<span>${t}</span>`).join("");
 atualizar();
 
