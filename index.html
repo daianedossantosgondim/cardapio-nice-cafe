@@ -239,7 +239,7 @@ footer{margin-top:28px;color:var(--muted);font-size:.82rem;text-align:center}
 .lista .qtd button{width:34px;height:36px}
 .campo{display:grid;gap:6px;margin-bottom:14px}
 .campo label{font-size:.82rem;color:var(--muted)}
-.campo textarea{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;color:var(--ink);font:inherit;font-size:.92rem;padding:10px 12px;resize:vertical;min-height:64px}
+.campo textarea{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;color:var(--ink);font:inherit;font-size:16px;padding:10px 12px;resize:vertical;min-height:64px}
 .escolha{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 .escolha label{flex:1 1 140px;min-width:0;white-space:nowrap;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;font-size:.9rem;font-variant-numeric:tabular-nums}
 .escolha input{accent-color:var(--accent)}
@@ -251,6 +251,12 @@ footer{margin-top:28px;color:var(--muted);font-size:.82rem;text-align:center}
 .linha-conta{display:flex;justify-content:space-between;gap:12px;font-size:.92rem;font-variant-numeric:tabular-nums}
 .linha-conta .mut{color:var(--muted)}
 .conta .total-ped{margin:4px 0 0;padding-top:10px}
+.campo input{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;color:var(--ink);font:inherit;font-size:16px;padding:11px 12px;width:100%;min-width:0}
+.campo input::placeholder,.campo textarea::placeholder{color:#7d7266}
+.sub{margin:6px 0 10px;font-family:var(--display);font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-hi)}
+.vazio{display:grid;gap:10px;margin-bottom:16px;padding:14px;border:1px dashed var(--line);border-radius:14px}
+.vazio p{margin:0}.vazio .btn{flex:none}
+.falta{margin:0 0 12px;color:#FFB08A;font-weight:600;font-size:.9rem}
 .limpar{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;padding:6px 0}
 </style>
 
@@ -377,7 +383,8 @@ Object.keys(sel).forEach(k=>{if(!PRATOS[k]||!ativo(PRATOS[k].cat.servico))delete
 let obs="";try{obs=localStorage.getItem("nice-obs")||""}catch(e){}
 let bairro="";try{bairro=localStorage.getItem("nice-bairro")||""}catch(e){}
 if(bairro&&bairro!==OUTRO&&!(bairro in BAIRROS))bairro="";
-function salvar(){try{localStorage.setItem("nice-pedido",JSON.stringify(sel));localStorage.setItem("nice-obs",obs);localStorage.setItem("nice-bairro",bairro)}catch(e){}}
+let cli={nome:"",rua:"",comp:"",pag:""};try{Object.assign(cli,JSON.parse(localStorage.getItem("nice-cliente")||"{}")||{})}catch(e){}
+function salvar(){try{localStorage.setItem("nice-pedido",JSON.stringify(sel));localStorage.setItem("nice-obs",obs);localStorage.setItem("nice-bairro",bairro);localStorage.setItem("nice-cliente",JSON.stringify(cli))}catch(e){}}
 function mudar(id,d){sel[id]=Math.max(0,(sel[id]||0)+d);if(!sel[id])delete sel[id];salvar();atualizar()}
 function atualizar(){
   const qt=Object.values(sel).reduce((a,b)=>a+b,0);
@@ -392,9 +399,12 @@ function textoPedido(){
   const linhas=Object.keys(sel).map(k=>{const p=PRATOS[k];return`• ${sel[k]}x ${p.cat.formato?p.nome+" ("+p.cat.formato.toLowerCase()+")":p.nome}${p.preco!=null?" – "+brl(p.preco*sel[k]):""}`});
   const tot=totalPedido(),tx=taxaEntrega();
   let fim="";
-  if(bairro)fim+=`\n\nBairro: ${bairro}\nEntrega: ${tx!=null?brl(tx):"a combinar"}`;
-  if(tot!=null)fim+=tx!=null?`\nSubtotal: ${brl(tot)}\nTotal: ${brl(tot+tx)}`:`\nTotal: ${brl(tot)} + taxa de entrega`;
-  return`Olá, NICE CAFÉ! Quero fazer um pedido:\n${linhas.join("\n")}${fim}${obs.trim()?`\n\nObservações: ${obs.trim()}`:""}`;
+  if(linhas.length&&tot!=null)fim+=tx!=null?`\n\nPedido: ${brl(tot)}\nEntrega (${bairro}): ${brl(tx)}\nTotal: ${brl(tot+tx)}`:`\n\nPedido: ${brl(tot)}\nEntrega: ${bairro?"a combinar":"a calcular"}\nTotal: ${brl(tot)} + entrega`;
+  else if(bairro)fim+=`\n\nEntrega (${bairro}): ${tx!=null?brl(tx):"a combinar"}`;
+  const ent=[cli.nome.trim()&&`Nome: ${cli.nome.trim()}`,cli.rua.trim()&&`Endereço: ${cli.rua.trim()}`,cli.comp.trim()&&`Complemento/referência: ${cli.comp.trim()}`,bairro&&`Bairro: ${bairro}`,cli.pag&&`Pagamento: ${cli.pag}`].filter(Boolean);
+  if(ent.length)fim+=`\n\n*Entrega*\n${ent.join("\n")}`;
+  const cab=linhas.length?`Olá, NICE CAFÉ! Quero fazer um pedido:\n${linhas.join("\n")}`:`Olá, NICE CAFÉ! Vim pelo cardápio digital e quero fazer um pedido.`;
+  return`${cab}${fim}${obs.trim()?`\n\nObservações: ${obs.trim()}`:""}`;
 }
 
 /* ---------- montar ---------- */
@@ -464,22 +474,29 @@ function abrirPrato(id){
 }
 let numEscolhido=0;
 function abrirPedido(){
-  const ids=Object.keys(sel);if(!ids.length){fechar();return}
+  const ids=Object.keys(sel);
   abrir(`
     <div class="alca"></div>
     <h3 class="p-nome" id="painel-titulo">Seu pedido</h3>
+    ${ids.length?"":`<div class="vazio"><p>Você ainda não escolheu nenhum prato.</p><button class="btn" type="button" id="ver-pratos">Escolher pratos</button><p class="dica">Ou preencha a entrega abaixo e combine o pedido direto no WhatsApp.</p></div>`}
     <ul class="lista">${ids.map(k=>{const p=PRATOS[k];return`<li>
       <img class="mini" src="${esc(p.foto)}" alt="">
       <div><div class="n">${esc(p.nome)}</div><div class="v">${p.cat.formato?esc(p.cat.formato):""}</div></div>
       <div class="qtd"><button type="button" data-d="-1" data-k="${k}" aria-label="Tirar um">−</button><output>${sel[k]}</output><button type="button" data-d="1" data-k="${k}" aria-label="Mais um">+</button></div></li>`}).join("")}</ul>
-    <div class="campo"><label for="bairro">Seu bairro (para calcular a entrega)</label>
+    <h4 class="sub">Entrega</h4>
+    <div class="campo"><label for="c-nome">Seu nome</label><input id="c-nome" autocomplete="name" value="${esc(cli.nome)}"></div>
+    <div class="campo"><label for="c-rua">Rua e número *</label><input id="c-rua" autocomplete="street-address" placeholder="Ex.: Rua Major Gote, 500" value="${esc(cli.rua)}"></div>
+    <div class="campo"><label for="c-comp">Complemento ou ponto de referência</label><input id="c-comp" placeholder="Ex.: apto 202, perto da padaria" value="${esc(cli.comp)}"></div>
+    <div class="campo"><label for="bairro">Bairro * (calcula a entrega)</label>
       <select id="bairro"><option value="">Escolha o bairro</option>${Object.keys(BAIRROS).sort((a,b)=>a.localeCompare(b,"pt-BR")).map(b=>`<option${b===bairro?" selected":""}>${esc(b)}</option>`).join("")}<option${bairro===OUTRO?" selected":""}>${OUTRO}</option></select></div>
     <div id="contas"></div>
-    <div class="campo"><label for="obs">Observações (endereço, troco, sem cebola...)</label><textarea id="obs" rows="2">${esc(obs)}</textarea></div>
+    <div class="campo"><label for="c-pag">Forma de pagamento</label><select id="c-pag"><option value="">Escolha</option>${["Pix","Dinheiro","Cartão na entrega"].map(o=>`<option${o===cli.pag?" selected":""}>${o}</option>`).join("")}</select></div>
+    <div class="campo"><label for="obs">Observações (troco para quanto, sem cebola...)</label><textarea id="obs" rows="2">${esc(obs)}</textarea></div>
+    <p class="falta" id="falta" hidden></p>
     ${LOJA.whatsapp.length<2?"":`<div class="escolha" role="radiogroup" aria-label="Enviar para">${LOJA.whatsapp.map((w,i)=>`<label><input type="radio" name="zap" value="${i}" ${i===numEscolhido?"checked":""}> ${fmtNum(w)}</label>`).join("")}</div>`}
     <a class="btn zap" id="enviar" target="_blank" rel="noopener">${ZAP_ICO} Enviar pedido pelo WhatsApp</a>
     <p class="dica">O WhatsApp abre com a mensagem pronta. Se não abrir, toque de novo no botão.</p>
-    <button class="limpar" type="button" id="limpar">Limpar pedido</button>`,()=>{
+    ${ids.length?`<button class="limpar" type="button" id="limpar">Limpar pedido</button>`:""}`,()=>{
     const env=document.getElementById("enviar"),ta=document.getElementById("obs");
     const contas=document.getElementById("contas"),sb=document.getElementById("bairro");
     const conta=()=>{const tot=totalPedido(),tx=taxaEntrega();
@@ -491,18 +508,25 @@ function abrirPedido(){
     const link=()=>{env.href=zapLink(LOJA.whatsapp[numEscolhido],textoPedido())};conta();link();
     sb.onchange=()=>{bairro=sb.value;salvar();conta();link()};
     ta.oninput=()=>{obs=ta.value;salvar();link()};
+    [["c-nome","nome"],["c-rua","rua"],["c-comp","comp"]].forEach(([id,k])=>{const el=document.getElementById(id);el.oninput=()=>{cli[k]=el.value;salvar();link()}});
+    const pg=document.getElementById("c-pag");pg.onchange=()=>{cli.pag=pg.value;salvar();link()};
+    const falta=document.getElementById("falta");
+    env.addEventListener("click",e=>{const f=[];if(!cli.rua.trim())f.push(["c-rua","a rua e o número"]);if(!bairro)f.push(["bairro","o bairro"]);
+      if(f.length){e.preventDefault();falta.hidden=false;falta.textContent="Falta preencher "+f.map(x=>x[1]).join(" e ")+".";document.getElementById(f[0][0]).focus()}else falta.hidden=true});
+    const vp=document.getElementById("ver-pratos");if(vp)vp.onclick=()=>{fechar();document.getElementById("cardapio").scrollIntoView()};
     painel.querySelectorAll('input[name="zap"]').forEach(r=>r.onchange=()=>{numEscolhido=+r.value;link()});
-    painel.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{mudar(b.dataset.k,+b.dataset.d);abrirPedido()});
-    document.getElementById("limpar").onclick=()=>{sel={};obs="";salvar();atualizar();fechar()};
+    painel.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{mudar(b.dataset.k,+b.dataset.d);const y=painel.scrollTop;abrirPedido();painel.scrollTop=y});
+    const lp=document.getElementById("limpar");if(lp)lp.onclick=()=>{sel={};obs="";salvar();atualizar();fechar()};
   });
 }
 main.addEventListener("click",e=>{const m=e.target.closest(".mais");if(m){e.stopPropagation();mudar(m.dataset.id,1);return}const c=e.target.closest(".card");if(c)abrirPrato(c.dataset.id)});
 main.addEventListener("keydown",e=>{const c=e.target.closest(".card");if(c&&e.target===c&&(e.key==="Enter"||e.key===" ")){e.preventDefault();abrirPrato(c.dataset.id)}});
 document.getElementById("abrir-sel").onclick=abrirPedido;
 const SAUDACAO="Olá, NICE CAFÉ! Vim pelo cardápio digital e quero fazer um pedido.";
-const cta=document.getElementById("cta-zap");cta.href=zapLink(LOJA.whatsapp[0],SAUDACAO);cta.innerHTML=ZAP_ICO+"Peça agora no WhatsApp";
-document.getElementById("ctas-zap").innerHTML=LOJA.whatsapp.map(w=>`<a class="cta" href="${zapLink(w,SAUDACAO)}" target="_blank" rel="noopener">${ZAP_ICO}${w.ddd} ${w.numero.slice(0,5)}-${w.numero.slice(5)}</a>`).join("");
-const fab=document.getElementById("fab");fab.href=cta.href;fab.innerHTML=ZAP_ICO;
+const cta=document.getElementById("cta-zap");cta.innerHTML=ZAP_ICO+"Peça agora no WhatsApp";
+document.getElementById("ctas-zap").innerHTML=LOJA.whatsapp.map(w=>`<a class="cta">${ZAP_ICO}${w.ddd} ${w.numero.slice(0,5)}-${w.numero.slice(5)}</a>`).join("");
+const fab=document.getElementById("fab");fab.innerHTML=ZAP_ICO;
+document.querySelectorAll("#cta-zap,#ctas-zap .cta,#fab").forEach(a=>{a.href="#pedido";a.removeAttribute("target");a.onclick=e=>{e.preventDefault();abrirPedido()}});
 const itensFaixa=["🍛 Almoço de <b>segunda a sexta</b>, a partir das <b>10h</b>","Marmitex P <b>R$ 10</b> · M <b>R$ 15</b>","🔥 Massas <b>segunda, quarta e sexta</b>","Das <b>16h às 23h</b>","Macarrão no <b>pote de 500 g</b>","Somente <b>delivery</b>","Peça pelo <b>WhatsApp</b>"];
 document.getElementById("faixa").innerHTML=[...itensFaixa,...itensFaixa].map(t=>`<span>${t}</span>`).join("");
 atualizar();
