@@ -524,11 +524,15 @@ function abrirPrato(id){
 let numEscolhido=0;
 function abrirPedido(){
   const ids=Object.keys(sel);
+  if(!ids.length){abrir(`
+    <div class="alca"></div>
+    <h3 class="p-nome" id="painel-titulo">Seu pedido</h3>
+    <div class="vazio"><p>Você ainda não escolheu nenhum prato.</p><button class="btn" type="button" id="ver-pratos">Escolher pratos</button></div>`,
+    ()=>{document.getElementById("ver-pratos").onclick=()=>{fechar();document.getElementById("cardapio").scrollIntoView()}});return}
   abrir(`
     <div class="alca"></div>
     <h3 class="p-nome" id="painel-titulo">Seu pedido</h3>
     ${servicoDoPedido()?`<p class="ped-turno turno-${servicoDoPedido()}">${SERVICOS[servicoDoPedido()].icone} Pedido do <b>${esc(SERVICOS[servicoDoPedido()].titulo)}</b> · ${esc(SERVICOS[servicoDoPedido()].quando)}</p>`:""}
-    ${ids.length?"":`<div class="vazio"><p>Você ainda não escolheu nenhum prato.</p><button class="btn" type="button" id="ver-pratos">Escolher pratos</button><p class="dica">Ou preencha a entrega abaixo e combine o pedido direto no WhatsApp.</p></div>`}
     <ul class="lista">${ids.map(k=>{const p=PRATOS[k];return`<li>
       <img class="mini" src="${esc(p.foto)}" alt="">
       <div><div class="n">${esc(p.nome)}</div><div class="v">${p.cat.formato?esc(p.cat.formato):""}</div></div>
