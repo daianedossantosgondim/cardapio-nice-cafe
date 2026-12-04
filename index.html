@@ -295,6 +295,7 @@ footer{margin-top:28px;color:var(--muted);font-size:.82rem;text-align:center}
 .toast p{margin:0 0 10px;font-size:.92rem}.toast-acoes{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}.toast .btn{flex:none;min-height:42px}
 .th{grid-template-columns:1fr}.th .pill{grid-column:1;grid-row:auto;justify-self:start;margin-top:4px}
 .h1-logo{margin:0;line-height:0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.copy{margin:14px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:.78rem}.copy a{color:var(--accent-hi);text-decoration:none;font-weight:600}.copy a:hover{text-decoration:underline}
 .limpar{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;padding:6px 0}
 </style>
 
@@ -337,7 +338,7 @@ footer{margin-top:28px;color:var(--muted);font-size:.82rem;text-align:center}
       <a class="mapa" href="https://www.google.com/maps/search/?api=1&query=Rua%20General%20Os%C3%B3rio%2C%20222%2C%20Patos%20de%20Minas%20-%20MG" target="_blank" rel="noopener">Abrir no mapa</a>
     </div>
   </div>
-  <footer>Fotos dos pratos criadas para divulgação. Consulte a equipe sobre alergias e restrições.</footer>
+  <footer>Fotos dos pratos criadas para divulgação. Consulte a equipe sobre alergias e restrições.<p class="copy">© <span id="ano">2026</span> <a href="https://www.geio.tech" target="_blank" rel="noopener">GEIO Gestão Inteligente</a>. Todos os direitos reservados.</p></footer>
 </div>
 
 <a class="fab" id="fab" target="_blank" rel="noopener" aria-label="Pedir pelo WhatsApp"></a>
@@ -596,6 +597,7 @@ document.getElementById("ctas-zap").innerHTML=LOJA.whatsapp.map(w=>`<a class="ct
 const fab=document.getElementById("fab");fab.innerHTML=ZAP_ICO;
 document.querySelectorAll("#cta-zap,#ctas-zap .cta,#fab").forEach(a=>{a.href="#pedido";a.removeAttribute("target");a.onclick=e=>{e.preventDefault();abrirPedido()}});
 const itensFaixa=["🍛 Almoço de <b>segunda a sexta</b>, a partir das <b>10h</b>","Marmitex P <b>R$ 10</b> · M <b>R$ 15</b>","🔥 Massas <b>segunda, quarta e sexta</b>","Das <b>16h às 23h</b>","Macarrão no <b>pote de 500 g</b>","Somente <b>delivery</b>","Peça pelo <b>WhatsApp</b>"];
+try{document.getElementById("ano").textContent=new Date().getFullYear()}catch(e){}
 document.getElementById("faixa").innerHTML=[...itensFaixa,...itensFaixa].map(t=>`<span>${t}</span>`).join("");
 atualizar();
 
