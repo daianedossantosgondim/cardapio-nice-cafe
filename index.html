@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cardápio NICE CAFÉ · Delivery</title>
-<meta name="description" content="Delivery do NICE CAFÉ em Patos de Minas: almoço de segunda a sexta a partir das 10h (marmitex P R$ 10, M R$ 15) e massas no pote de 500 g às segundas, quartas e sextas, das 16h às 23h. Peça pelo WhatsApp.">
+<meta name="description" content="Delivery do NICE CAFÉ em Patos de Minas: almoço de segunda a sexta a partir das 10h, com marmitex P R$ 10 e M R$ 15, e massas no pote de 500 g às segundas, quartas e sextas, das 16h às 23h. Peça pelo WhatsApp.">
 <meta name="theme-color" content="#120C08">
 <meta property="og:title" content="NICE CAFÉ · Delivery">
 <meta property="og:description" content="Sabor de verdade, no conforto da sua casa. Peça pelo WhatsApp.">
@@ -159,6 +159,7 @@ footer{margin-top:28px;color:var(--muted);font-size:.82rem;text-align:center}
 .almoco-info{display:grid;gap:14px;padding:20px;min-width:0;align-content:center}
 .almoco-info h4{margin:0;font-family:var(--display);font-weight:700;font-size:1.3rem}
 .almoco-info .caps{font-size:.68rem;color:var(--accent-hi)}
+.almoco-txt{margin:0;color:var(--muted);font-size:.95rem}
 .itens-dia{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .itens-dia li{display:flex;gap:10px;align-items:baseline;font-size:.95rem}
 .itens-dia li::before{content:"";flex:none;width:3px;height:14px;border-radius:2px;background:var(--accent);transform:translateY(2px)}
@@ -315,12 +316,10 @@ const SERVICOS = {
 };
 const CARDAPIO = [
   {
-    id:"almoco", servico:"almoco", tipo:"almoco", nome:"Cardápio do dia", foto:"marmitex-dia.jpg",
-    // troque os itens abaixo todo dia
-    hoje:["Arroz branco","Feijão de caldo","Macarrão com extrato","Bife suíno acebolado","Salada de cenoura com chuchu ao alho"],
+    id:"almoco", servico:"almoco", tipo:"almoco", nome:"Marmitex", foto:"marmitex-dia.jpg",
     pratos:[
-      { id:"marmitex-p", nome:"Marmitex P", desc:"Marmitex pequena com o cardápio do dia.", preco:10, foto:"marmitex-dia.jpg" },
-      { id:"marmitex-m", nome:"Marmitex M", desc:"Marmitex média com o cardápio do dia.",   preco:15, foto:"marmitex-dia.jpg" }
+      { id:"marmitex-p", nome:"Marmitex P", desc:"Marmitex pequena de comida caseira.", preco:10, foto:"marmitex-dia.jpg" },
+      { id:"marmitex-m", nome:"Marmitex M", desc:"Marmitex média de comida caseira.",   preco:15, foto:"marmitex-dia.jpg" }
     ]
   },
   {
@@ -391,10 +390,10 @@ function cardHTML(p,i){return`
 function almocoHTML(c){return`
   <section id="${c.id}" aria-labelledby="t-${c.id}">
     <div class="almoco">
-      <div class="foto"><span class="selo">🍛 Comida caseira</span><img src="${esc(c.foto)}" alt="Prato do dia: ${esc(c.hoje.join(", "))}" loading="lazy"></div>
+      <div class="foto"><span class="selo">🍛 Comida caseira</span><img src="${esc(c.foto)}" alt="Marmitex com arroz, feijão, macarrão, bife acebolado e salada" loading="lazy"></div>
       <div class="almoco-info">
         <div><span class="caps">Comida caseira fresquinha</span><h4 id="t-${c.id}">${esc(c.nome)}</h4></div>
-        <ul class="itens-dia">${c.hoje.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+        <p class="almoco-txt">Arroz, feijão, mistura e salada, feitos no dia, com tempero de casa. Escolha o tamanho:</p>
         <div class="opcoes">${c.pratos.map(p=>`
           <div class="opcao"><b>${esc(p.nome)}</b><span class="valor"><small>R$</small>${p.preco.toFixed(2).replace(".",",")}</span>
           <button class="add mais" data-id="${p.id}" type="button">Adicionar</button></div>`).join("")}
