@@ -12,4 +12,9 @@
     <image:image><image:loc>https://www.geio.tech/gestaointeligente/nicecafe/prato-alfredo.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.geio.tech/gestaointeligente/nicecafe/prato-biro-biro.jpg</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://www.geio.tech/gestaointeligente/nicecafe/privacidade.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.3</priority>
+  </url>
 </urlset>

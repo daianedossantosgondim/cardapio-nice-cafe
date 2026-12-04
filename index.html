@@ -301,6 +301,9 @@ footer{margin-top:28px;color:var(--muted);font-size:.82rem;text-align:center}
 .duvida svg{width:22px;height:22px;flex:none;fill:var(--zap)}.duvida b{color:var(--zap);font-weight:700}
 .duvida:hover{background:rgba(37,211,102,.16)}
 .duvida.dia{margin-top:14px;width:100%}.duvida span{text-align:left}
+.lgpd{margin:14px 0 0;padding:10px 12px;border-radius:12px;background:rgba(255,240,220,.04);border:1px solid var(--line);color:var(--muted);font-size:.8rem;line-height:1.45}
+.lgpd a,.apagar{color:var(--accent-hi);font:inherit;font-weight:600}
+.apagar{background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
 .limpar{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;padding:6px 0}
 </style>
 
@@ -343,7 +346,7 @@ footer{margin-top:28px;color:var(--muted);font-size:.82rem;text-align:center}
       <a class="mapa" href="https://www.google.com/maps/search/?api=1&query=Rua%20General%20Os%C3%B3rio%2C%20222%2C%20Patos%20de%20Minas%20-%20MG" target="_blank" rel="noopener">Abrir no mapa</a>
     </div>
   </div>
-  <footer>Fotos dos pratos criadas para divulgação. Consulte a equipe sobre alergias e restrições.<p class="copy">© <span id="ano">2026</span> <a href="https://www.geio.tech" target="_blank" rel="noopener">GEIO Gestão Inteligente</a>. Todos os direitos reservados.</p></footer>
+  <footer>Fotos dos pratos criadas para divulgação. Consulte a equipe sobre alergias e restrições.<p class="copy"><a href="https://www.geio.tech/gestaointeligente/nicecafe/privacidade.html" target="_blank" rel="noopener">Política de Privacidade (LGPD)</a><br>© <span id="ano">2026</span> <a href="https://www.geio.tech" target="_blank" rel="noopener">GEIO Gestão Inteligente</a>. Todos os direitos reservados.</p></footer>
 </div>
 
 <a class="fab" id="fab" target="_blank" rel="noopener" aria-label="Pedir pelo WhatsApp"></a>
@@ -440,6 +443,7 @@ let obs="";try{obs=localStorage.getItem("nice-obs")||""}catch(e){}
 let bairro="";try{bairro=localStorage.getItem("nice-bairro")||""}catch(e){}
 if(bairro&&bairro!==OUTRO&&!(bairro in BAIRROS))bairro="";
 let cli={nome:"",rua:"",comp:"",pag:""};try{Object.assign(cli,JSON.parse(localStorage.getItem("nice-cliente")||"{}")||{})}catch(e){}
+function apagarDados(){sel={};obs="";bairro="";cli={nome:"",rua:"",comp:"",pag:""};try{["nice-pedido","nice-obs","nice-bairro","nice-cliente"].forEach(k=>localStorage.removeItem(k))}catch(e){}atualizar()}
 function salvar(){try{localStorage.setItem("nice-pedido",JSON.stringify(sel));localStorage.setItem("nice-obs",obs);localStorage.setItem("nice-bairro",bairro);localStorage.setItem("nice-cliente",JSON.stringify(cli))}catch(e){}}
 function mudar(id,d){const sv=PRATOS[id].cat.servico,atual=servicoDoPedido();
   if(d>0&&atual&&atual!==sv){avisoMistura(id,d,atual,sv);return false}
@@ -559,18 +563,19 @@ function abrirPedido(){
       <div><div class="n">${esc(p.nome)}</div><div class="v">${p.cat.formato?esc(p.cat.formato):""}</div></div>
       <div class="qtd"><button type="button" data-d="-1" data-k="${k}" aria-label="Tirar um">−</button><output>${sel[k]}</output><button type="button" data-d="1" data-k="${k}" aria-label="Mais um">+</button></div></li>`}).join("")}</ul>
     <h4 class="sub">Entrega</h4>
-    <div class="campo"><label for="c-nome">Seu nome</label><input id="c-nome" autocomplete="name" value="${esc(cli.nome)}"></div>
-    <div class="campo"><label for="c-rua">Rua e número *</label><input id="c-rua" autocomplete="street-address" placeholder="Ex.: Rua Major Gote, 500" value="${esc(cli.rua)}"></div>
-    <div class="campo"><label for="c-comp">Complemento ou ponto de referência</label><input id="c-comp" placeholder="Ex.: apto 202, perto da padaria" value="${esc(cli.comp)}"></div>
+    <div class="campo"><label for="c-nome">Seu nome</label><input id="c-nome" autocomplete="name" maxlength="60" value="${esc(cli.nome)}"></div>
+    <div class="campo"><label for="c-rua">Rua e número *</label><input id="c-rua" autocomplete="street-address" maxlength="120" placeholder="Ex.: Rua Major Gote, 500" value="${esc(cli.rua)}"></div>
+    <div class="campo"><label for="c-comp">Complemento ou ponto de referência</label><input id="c-comp" maxlength="120" placeholder="Ex.: apto 202, perto da padaria" value="${esc(cli.comp)}"></div>
     <div class="campo"><label for="bairro">Bairro * (calcula a entrega)</label>
       <select id="bairro"><option value="">Escolha o bairro</option>${Object.keys(BAIRROS).sort((a,b)=>a.localeCompare(b,"pt-BR")).map(b=>`<option${b===bairro?" selected":""}>${esc(b)}</option>`).join("")}<option${bairro===OUTRO?" selected":""}>${OUTRO}</option></select></div>
     <div id="contas"></div>
     <div class="campo"><label for="c-pag">Forma de pagamento</label><select id="c-pag"><option value="">Escolha</option>${["Pix","Dinheiro","Cartão na entrega"].map(o=>`<option${o===cli.pag?" selected":""}>${o}</option>`).join("")}</select></div>
-    <div class="campo"><label for="obs">Observações (troco para quanto, sem cebola...)</label><textarea id="obs" rows="2">${esc(obs)}</textarea></div>
+    <div class="campo"><label for="obs">Observações (troco para quanto, sem cebola...)</label><textarea id="obs" rows="2" maxlength="300">${esc(obs)}</textarea></div>
     <p class="falta" id="falta" hidden></p>
     ${LOJA.whatsapp.length<2?"":`<div class="escolha" role="radiogroup" aria-label="Enviar para">${LOJA.whatsapp.map((w,i)=>`<label><input type="radio" name="zap" value="${i}" ${i===numEscolhido?"checked":""}> ${fmtNum(w)}</label>`).join("")}</div>`}
     <a class="btn zap" id="enviar" target="_blank" rel="noopener">${ZAP_ICO} Enviar pedido pelo WhatsApp</a>
     <p class="dica">O WhatsApp abre com a mensagem pronta. Se não abrir, toque de novo no botão.</p>
+    <p class="lgpd">🔒 Seus dados (nome, endereço, bairro e pagamento) servem só para fazer a entrega e vão direto para o WhatsApp do NICE CAFÉ. Eles ficam guardados apenas neste aparelho para agilizar o próximo pedido. <a href="https://www.geio.tech/gestaointeligente/nicecafe/privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a> · <button type="button" class="apagar" id="apagar-dados">Apagar meus dados</button></p>
     ${ids.length?`<button class="limpar" type="button" id="limpar">Limpar pedido</button>`:""}`,()=>{
     const env=document.getElementById("enviar"),ta=document.getElementById("obs");
     const contas=document.getElementById("contas"),sb=document.getElementById("bairro");
@@ -591,6 +596,7 @@ function abrirPedido(){
     const vp=document.getElementById("ver-pratos");if(vp)vp.onclick=()=>{fechar();document.getElementById("cardapio").scrollIntoView()};
     painel.querySelectorAll('input[name="zap"]').forEach(r=>r.onchange=()=>{numEscolhido=+r.value;link()});
     painel.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{mudar(b.dataset.k,+b.dataset.d);const y=painel.scrollTop;abrirPedido();painel.scrollTop=y});
+    document.getElementById("apagar-dados").onclick=()=>{apagarDados();fechar()};
     const lp=document.getElementById("limpar");if(lp)lp.onclick=()=>{sel={};obs="";salvar();atualizar();fechar()};
   });
 }
