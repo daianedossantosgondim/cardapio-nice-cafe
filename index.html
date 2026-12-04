@@ -246,6 +246,11 @@ footer{margin-top:28px;color:var(--muted);font-size:.82rem;text-align:center}
 .dica{color:var(--muted);font-size:.84rem;margin:10px 0 0}
 .total-ped{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:12px;margin-bottom:10px}
 .total-ped b{font-family:var(--display);font-size:1.3rem;color:var(--accent-hi);font-variant-numeric:tabular-nums}
+.campo select{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;color:var(--ink);font:inherit;font-size:16px;padding:11px 12px;width:100%;min-width:0}
+.conta{display:grid;gap:6px;margin-bottom:14px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:rgba(255,240,220,.03)}
+.linha-conta{display:flex;justify-content:space-between;gap:12px;font-size:.92rem;font-variant-numeric:tabular-nums}
+.linha-conta .mut{color:var(--muted)}
+.conta .total-ped{margin:4px 0 0;padding-top:10px}
 .limpar{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;padding:6px 0}
 </style>
 
@@ -265,7 +270,7 @@ footer{margin-top:28px;color:var(--muted);font-size:.82rem;text-align:center}
         <a class="th" href="#turno-almoco" data-servico="almoco"><span class="th-nome">Almoço</span><span class="th-quando">Segunda a sexta · a partir das 10h</span><span class="pill" data-pill="almoco"></span></a>
         <a class="th" href="#turno-noite" data-servico="noite"><span class="th-nome">Massas e arroz</span><span class="th-quando">Segunda, quarta e sexta · 16h às 23h</span><span class="pill" data-pill="noite"></span></a>
       </div>
-      <span class="taxa"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M9 17h6l2-6h-5l-2-4H6M15 7h3l2 4"/></svg><span><b>Somente delivery</b> · taxa de entrega de acordo com o bairro</span></span>
+      <span class="taxa"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M9 17h6l2-6h-5l-2-4H6M15 7h3l2 4"/></svg><span><b>Somente delivery</b> · entrega a partir de R$ 5, calculada pelo bairro no pedido</span></span>
       <a class="end" href="https://www.google.com/maps/search/?api=1&query=Rua%20General%20Os%C3%B3rio%2C%20224%2C%20Patos%20de%20Minas%20-%20MG" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg><span><b>Rua General Osório, 224</b><small>Centro · próximo à Av. Getúlio Vargas · Patos de Minas</small></span></a>
       <div class="ctas"><a class="cta" id="cta-zap" target="_blank" rel="noopener"></a><a class="ver" href="#cardapio">Ver cardápio ↓</a></div>
     </div>
@@ -310,6 +315,16 @@ const LOJA = {
   abre: 16, fecha: 23,      // horas
   fuso: "America/Sao_Paulo"
 };
+/* TAXA DE ENTREGA POR BAIRRO (saindo da Rua General Osório, 224, Centro)
+   Para mudar um valor, troque o número da faixa. Para incluir um bairro, escreva o nome na lista da faixa. */
+const ENTREGA = [
+  { taxa:5,  bairros:["Centro","Brasil","Caiçaras","Alto Caiçaras","Rosário","Lagoinha","Várzea","Santo Antônio","Nossa Senhora de Fátima","Nossa Senhora das Graças","Boa Vista"] },
+  { taxa:7,  bairros:["Cristo Redentor","Jardim Paulistano","Alvorada","Nossa Senhora Aparecida","Sebastião Amorim","Vila Garcia","Santa Terezinha","Guanabara","Ipanema","Afonso Queiroz","Aurélio Caixeta","Major Porto","Padre Eustáquio","Laranjeiras","Abner Afonso","Copacabana","Jardim Esperança","Vila Rosa","Bela Vista"] },
+  { taxa:10, bairros:["Planalto","Jardim Panorâmico","Morada do Sol","Novo Horizonte","Cidade Nova","Jardim Califórnia","Antônio Caixeta","Lagoa Grande","Coração Eucarístico","Barreiro","Jardim Aquárius","Alto da Colina","Residencial Gramado","Sobradinho","Jardim Recanto","Campos Elíseos","Nova Floresta","Jardim Andrade"] }
+];
+const BAIRROS={};ENTREGA.forEach(f=>f.bairros.forEach(b=>BAIRROS[b]=f.taxa));
+const OUTRO="Outro bairro";
+const taxaMin=Math.min(...ENTREGA.map(f=>f.taxa));
 const SERVICOS = {
   almoco: { titulo:"Almoço", quando:"Segunda a sexta · a partir das 10h", dias:[1,2,3,4,5], abre:"10h" },
   noite:  { titulo:"Massas e arroz", quando:"Segunda, quarta e sexta · das 16h às 23h", dias:[1,3,5], abre:"16h" }
@@ -360,7 +375,9 @@ document.querySelectorAll("[data-pill]").forEach(el=>{const k=el.dataset.pill;el
 let sel={};try{sel=JSON.parse(localStorage.getItem("nice-pedido")||"{}")||{}}catch(e){sel={}}
 Object.keys(sel).forEach(k=>{if(!PRATOS[k]||!ativo(PRATOS[k].cat.servico))delete sel[k]});
 let obs="";try{obs=localStorage.getItem("nice-obs")||""}catch(e){}
-function salvar(){try{localStorage.setItem("nice-pedido",JSON.stringify(sel));localStorage.setItem("nice-obs",obs)}catch(e){}}
+let bairro="";try{bairro=localStorage.getItem("nice-bairro")||""}catch(e){}
+if(bairro&&bairro!==OUTRO&&!(bairro in BAIRROS))bairro="";
+function salvar(){try{localStorage.setItem("nice-pedido",JSON.stringify(sel));localStorage.setItem("nice-obs",obs);localStorage.setItem("nice-bairro",bairro)}catch(e){}}
 function mudar(id,d){sel[id]=Math.max(0,(sel[id]||0)+d);if(!sel[id])delete sel[id];salvar();atualizar()}
 function atualizar(){
   const qt=Object.values(sel).reduce((a,b)=>a+b,0);
@@ -370,10 +387,14 @@ function atualizar(){
   document.getElementById("fab").hidden=!!qt;
 }
 function totalPedido(){const ks=Object.keys(sel);if(!ks.length||ks.some(k=>PRATOS[k].preco==null))return null;return ks.reduce((t,k)=>t+sel[k]*PRATOS[k].preco,0)}
+const taxaEntrega=()=>bairro&&bairro in BAIRROS?BAIRROS[bairro]:null;
 function textoPedido(){
   const linhas=Object.keys(sel).map(k=>{const p=PRATOS[k];return`• ${sel[k]}x ${p.cat.formato?p.nome+" ("+p.cat.formato.toLowerCase()+")":p.nome}${p.preco!=null?" – "+brl(p.preco*sel[k]):""}`});
-  const tot=totalPedido();
-  return`Olá, NICE CAFÉ! Quero fazer um pedido:\n${linhas.join("\n")}${tot!=null?`\nTotal: ${brl(tot)} + taxa de entrega`:""}${obs.trim()?`\n\nObservações: ${obs.trim()}`:""}`;
+  const tot=totalPedido(),tx=taxaEntrega();
+  let fim="";
+  if(bairro)fim+=`\n\nBairro: ${bairro}\nEntrega: ${tx!=null?brl(tx):"a combinar"}`;
+  if(tot!=null)fim+=tx!=null?`\nSubtotal: ${brl(tot)}\nTotal: ${brl(tot+tx)}`:`\nTotal: ${brl(tot)} + taxa de entrega`;
+  return`Olá, NICE CAFÉ! Quero fazer um pedido:\n${linhas.join("\n")}${fim}${obs.trim()?`\n\nObservações: ${obs.trim()}`:""}`;
 }
 
 /* ---------- montar ---------- */
@@ -451,14 +472,24 @@ function abrirPedido(){
       <img class="mini" src="${esc(p.foto)}" alt="">
       <div><div class="n">${esc(p.nome)}</div><div class="v">${p.cat.formato?esc(p.cat.formato):""}</div></div>
       <div class="qtd"><button type="button" data-d="-1" data-k="${k}" aria-label="Tirar um">−</button><output>${sel[k]}</output><button type="button" data-d="1" data-k="${k}" aria-label="Mais um">+</button></div></li>`}).join("")}</ul>
-    ${totalPedido()!=null?`<div class="total-ped"><span>Total</span><b>${brl(totalPedido())}</b></div><p class="dica" style="margin:-6px 0 12px">Mais a taxa de entrega, que depende do bairro.</p>`:""}
+    <div class="campo"><label for="bairro">Seu bairro (para calcular a entrega)</label>
+      <select id="bairro"><option value="">Escolha o bairro</option>${Object.keys(BAIRROS).sort((a,b)=>a.localeCompare(b,"pt-BR")).map(b=>`<option${b===bairro?" selected":""}>${esc(b)}</option>`).join("")}<option${bairro===OUTRO?" selected":""}>${OUTRO}</option></select></div>
+    <div id="contas"></div>
     <div class="campo"><label for="obs">Observações (endereço, troco, sem cebola...)</label><textarea id="obs" rows="2">${esc(obs)}</textarea></div>
     ${LOJA.whatsapp.length<2?"":`<div class="escolha" role="radiogroup" aria-label="Enviar para">${LOJA.whatsapp.map((w,i)=>`<label><input type="radio" name="zap" value="${i}" ${i===numEscolhido?"checked":""}> ${fmtNum(w)}</label>`).join("")}</div>`}
     <a class="btn zap" id="enviar" target="_blank" rel="noopener">${ZAP_ICO} Enviar pedido pelo WhatsApp</a>
     <p class="dica">O WhatsApp abre com a mensagem pronta. Se não abrir, toque de novo no botão.</p>
     <button class="limpar" type="button" id="limpar">Limpar pedido</button>`,()=>{
     const env=document.getElementById("enviar"),ta=document.getElementById("obs");
-    const link=()=>{env.href=zapLink(LOJA.whatsapp[numEscolhido],textoPedido())};link();
+    const contas=document.getElementById("contas"),sb=document.getElementById("bairro");
+    const conta=()=>{const tot=totalPedido(),tx=taxaEntrega();
+      const linhaTx=!bairro?`<div class="linha-conta"><span>Entrega</span><span class="mut">escolha o bairro</span></div>`
+        :tx!=null?`<div class="linha-conta"><span>Entrega · ${esc(bairro)}</span><span>${brl(tx)}</span></div>`
+        :`<div class="linha-conta"><span>Entrega</span><span class="mut">a combinar no WhatsApp</span></div>`;
+      contas.innerHTML=`<div class="conta">${tot!=null?`<div class="linha-conta"><span>Pedido</span><span>${brl(tot)}</span></div>`:""}${linhaTx}
+        ${tot!=null?`<div class="total-ped"><span>Total</span><b>${tx!=null?brl(tot+tx):brl(tot)+(bairro?" + entrega":"")}</b></div>`:""}</div>`};
+    const link=()=>{env.href=zapLink(LOJA.whatsapp[numEscolhido],textoPedido())};conta();link();
+    sb.onchange=()=>{bairro=sb.value;salvar();conta();link()};
     ta.oninput=()=>{obs=ta.value;salvar();link()};
     painel.querySelectorAll('input[name="zap"]').forEach(r=>r.onchange=()=>{numEscolhido=+r.value;link()});
     painel.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{mudar(b.dataset.k,+b.dataset.d);abrirPedido()});
