@@ -346,12 +346,13 @@ const LOJA = {
   abre: 16, fecha: 23,      // horas
   fuso: "America/Sao_Paulo"
 };
-/* TAXA DE ENTREGA POR BAIRRO (saindo da Rua General Osório, 222, Centro)
+/* TAXA DE ENTREGA POR BAIRRO (distância de moto pelo mapa OpenStreetMap, saindo da Rua General Osório, 222, Centro)
    Para mudar um valor, troque o número da faixa. Para incluir um bairro, escreva o nome na lista da faixa. */
 const ENTREGA = [
-  { taxa:5,  bairros:["Centro","Brasil","Caiçaras","Alto Caiçaras","Rosário","Lagoinha","Várzea","Santo Antônio","Nossa Senhora de Fátima","Nossa Senhora das Graças","Boa Vista"] },
-  { taxa:7,  bairros:["Cristo Redentor","Jardim Paulistano","Alvorada","Nossa Senhora Aparecida","Sebastião Amorim","Vila Garcia","Santa Terezinha","Guanabara","Ipanema","Afonso Queiroz","Aurélio Caixeta","Major Porto","Padre Eustáquio","Laranjeiras","Abner Afonso","Copacabana","Jardim Esperança","Vila Rosa","Bela Vista"] },
-  { taxa:10, bairros:["Planalto","Jardim Panorâmico","Morada do Sol","Novo Horizonte","Cidade Nova","Jardim Califórnia","Antônio Caixeta","Lagoa Grande","Coração Eucarístico","Barreiro","Jardim Aquárius","Alto da Colina","Residencial Gramado","Sobradinho","Jardim Recanto","Campos Elíseos","Nova Floresta","Jardim Andrade"] }
+  { taxa:5,  faixa:"até 2,5 km", bairros:["Antônio Caixeta","Centro","Vila Garcia","Jardim Recanto","Sobradinho","Santo Antônio","Abner Afonso","Rosário","Jardim Califórnia","Aurélio Caixeta","Boa Vista","Lagoinha"] },
+  { taxa:7,  faixa:"2,5 a 4 km", bairros:["Guanabara","Brasil","Sebastião Amorim","Lagoa Grande","Nossa Senhora das Graças","Copacabana","Caiçaras","Várzea","Jardim Panorâmico","Novo Horizonte","Alto Caiçaras","Santa Terezinha","Laranjeiras","Cristo Redentor","Padre Eustáquio","Jardim Paulistano","Alto da Colina"] },
+  { taxa:10, faixa:"4 a 5,5 km", bairros:["Nossa Senhora Aparecida","Nova Floresta","Cidade Nova","Vila Rosa","Alvorada","Jardim Esperança","Afonso Queiroz","Morada do Sol","Ipanema"] },
+  { taxa:12, faixa:"5,5 a 9 km", bairros:["Coração Eucarístico","Nossa Senhora de Fátima","Bela Vista","Barreiro","Residencial Gramado","Planalto","Campos Elíseos"] }
 ];
 const BAIRROS={};ENTREGA.forEach(f=>f.bairros.forEach(b=>BAIRROS[b]=f.taxa));
 const OUTRO="Outro bairro";
