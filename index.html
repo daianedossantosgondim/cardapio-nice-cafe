@@ -257,6 +257,31 @@ footer{margin-top:28px;color:var(--muted);font-size:.82rem;text-align:center}
 .vazio{display:grid;gap:10px;margin-bottom:16px;padding:14px;border:1px dashed var(--line);border-radius:14px}
 .vazio p{margin:0}.vazio .btn{flex:none}
 .falta{margin:0 0 12px;color:#FFB08A;font-weight:600;font-size:.9rem}
+.turno-almoco{--tom:#F4BE55;--tom-bg:rgba(244,190,85,.07)}
+.turno-noite{--tom:#EE7A3C;--tom-bg:rgba(238,122,60,.08)}
+.turno{margin-top:30px;padding:18px 14px 22px;border:2px solid var(--tom);border-radius:26px;background:linear-gradient(180deg,var(--tom-bg),transparent 320px)}
+@media (min-width:640px){.turno{padding:24px 24px 28px}}
+.turno-head{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:14px}
+.turno-head .pill{grid-column:1 / -1;justify-self:start;grid-row:auto}
+@media (min-width:640px){.turno-head{grid-template-columns:auto 1fr auto}.turno-head .pill{grid-column:auto;justify-self:end}}
+.t-ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:1.7rem;background:var(--tom-bg);border:1px solid var(--tom)}
+.t-sub{display:block;font-family:var(--display);font-weight:600;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--tom)}
+.turno-head h2{color:var(--ink)}
+.t-quando{grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.dias{display:flex;gap:4px;flex-wrap:wrap}
+.dias span{min-width:38px;text-align:center;font-size:.74rem;font-weight:700;padding:5px 6px;border-radius:8px;color:#6f655a;background:var(--surface-2);text-decoration:line-through}
+.dias span.tem{color:var(--accent-ink);background:var(--tom);text-decoration:none}
+.dias span.hoje{outline:2px solid var(--ink);outline-offset:1px}
+.t-hora{font-family:var(--display);font-weight:700;font-size:1.05rem;color:var(--tom)}
+.turno .almoco{border-color:var(--tom);box-shadow:none}
+.separa{display:flex;align-items:center;gap:12px;margin:34px 0 0;color:var(--muted);font-size:.8rem;text-align:center}
+.separa::before,.separa::after{content:"";flex:1;height:1px;background:var(--line)}
+.separa span{max-width:260px}
+.ped-turno{margin:-2px 0 14px;padding:8px 12px;border-radius:12px;border:1px solid var(--tom);background:var(--tom-bg);font-size:.88rem}
+.toast{position:fixed;z-index:40;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom,0px));width:min(520px,calc(100% - 32px));
+  background:var(--surface);border:1px solid var(--accent);border-radius:16px;padding:14px 16px;box-shadow:0 16px 40px rgba(0,0,0,.6)}
+.toast p{margin:0 0 10px;font-size:.92rem}.toast-acoes{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}.toast .btn{flex:none;min-height:42px}
+.th{grid-template-columns:1fr}.th .pill{grid-column:1;grid-row:auto;justify-self:start;margin-top:4px}
 .limpar{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;padding:6px 0}
 </style>
 
@@ -273,8 +298,8 @@ footer{margin-top:28px;color:var(--muted);font-size:.82rem;text-align:center}
       <div class="regua"></div>
       <div class="dlv"><h2>DELIVERY</h2></div>
       <div class="turnos-hero">
-        <a class="th" href="#turno-almoco" data-servico="almoco"><span class="th-nome">Almoço</span><span class="th-quando">Segunda a sexta · a partir das 10h</span><span class="pill" data-pill="almoco"></span></a>
-        <a class="th" href="#turno-noite" data-servico="noite"><span class="th-nome">Massas e arroz</span><span class="th-quando">Segunda, quarta e sexta · 16h às 23h</span><span class="pill" data-pill="noite"></span></a>
+        <a class="th" href="#turno-almoco" data-servico="almoco"><span class="th-nome">☀️ Almoço · Marmitex</span><span class="th-quando">Segunda a sexta · a partir das 10h</span><span class="pill" data-pill="almoco"></span></a>
+        <a class="th" href="#turno-noite" data-servico="noite"><span class="th-nome">🌙 Massas e Biro Biro</span><span class="th-quando">Segunda, quarta e sexta · 16h às 23h</span><span class="pill" data-pill="noite"></span></a>
       </div>
       <span class="taxa"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M9 17h6l2-6h-5l-2-4H6M15 7h3l2 4"/></svg><span><b>Somente delivery</b> · entrega a partir de R$ 5, calculada pelo bairro no pedido</span></span>
       <a class="end" href="https://www.google.com/maps/search/?api=1&query=Rua%20General%20Os%C3%B3rio%2C%20224%2C%20Patos%20de%20Minas%20-%20MG" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg><span><b>Rua General Osório, 224</b><small>Centro · próximo à Av. Getúlio Vargas · Patos de Minas</small></span></a>
@@ -332,8 +357,9 @@ const BAIRROS={};ENTREGA.forEach(f=>f.bairros.forEach(b=>BAIRROS[b]=f.taxa));
 const OUTRO="Outro bairro";
 const taxaMin=Math.min(...ENTREGA.map(f=>f.taxa));
 const SERVICOS = {
-  almoco: { titulo:"Almoço", quando:"Segunda a sexta · a partir das 10h", dias:[1,2,3,4,5], abre:"10h" },
-  noite:  { titulo:"Massas e arroz", quando:"Segunda, quarta e sexta · das 16h às 23h", dias:[1,3,5], abre:"16h" }
+  // abreH/fechaH em horas; fechaH null = sem hora de término definida
+  almoco: { titulo:"Almoço", sub:"Marmitex", icone:"☀️", quando:"Segunda a sexta · a partir das 10h", hora:"A partir das 10h", dias:[1,2,3,4,5], abre:"10h", abreH:10, fechaH:15, de:"do almoço", sem:"almoço" },
+  noite:  { titulo:"Massas e Biro Biro", sub:"Macarrão no pote e Arroz Biro Biro", icone:"🌙", quando:"Segunda, quarta e sexta · das 16h às 23h", hora:"Das 16h às 23h", dias:[1,3,5], abre:"16h", abreH:16, fechaH:23, de:"das massas e do Biro Biro", sem:"massas nem Biro Biro" }
 };
 const CARDAPIO = [
   {
@@ -372,9 +398,19 @@ const ZAP_ICO=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 
 const NOMES_DIA=["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
 let HOJE=new Date().getDay();
 try{const w=new Intl.DateTimeFormat("en-US",{timeZone:LOJA.fuso,weekday:"short"}).format(new Date());HOJE=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(w)}catch(e){}
-const ativo=k=>SERVICOS[k].dias.includes(HOJE);
+let HORA=new Date().getHours()+new Date().getMinutes()/60;
+try{const pt=new Intl.DateTimeFormat("en-GB",{timeZone:LOJA.fuso,hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date());HORA=+pt.find(x=>x.type==="hour").value+(+pt.find(x=>x.type==="minute").value)/60}catch(e){}
+function estado(k){const sv=SERVICOS[k];if(!sv.dias.includes(HOJE))return"folga";if(HORA<sv.abreH)return"antes";if(sv.fechaH!=null&&HORA>=sv.fechaH)return"depois";return"aberto"}
+const ativo=k=>estado(k)==="aberto";
 function proximoDia(k){for(let i=1;i<=7;i++){const d=(HOJE+i)%7;if(SERVICOS[k].dias.includes(d))return i===1?"amanhã":NOMES_DIA[d]}return""}
-const pillTxt=k=>ativo(k)?`Hoje tem · ${SERVICOS[k].abre}`:`Volta ${proximoDia(k)}`;
+const pillTxt=k=>({aberto:"Aberto agora",antes:`Hoje a partir das ${SERVICOS[k].abre}`,depois:`Encerrado · volta ${proximoDia(k)}`,folga:`Hoje não tem · volta ${proximoDia(k)}`})[estado(k)];
+function avisoTxt(k){const sv=SERVICOS[k],e=estado(k);
+  if(e==="antes")return`Hoje tem! Os pedidos ${sv.de} abrem às ${sv.abre}.`;
+  if(e==="depois")return`Os pedidos ${sv.de} de hoje já encerraram. Próximo dia: ${proximoDia(k)}, ${sv.hora.toLowerCase()}.`;
+  return`Hoje é ${NOMES_DIA[HOJE]} e não tem ${sv.sem}. Próximo dia: ${proximoDia(k)}, ${sv.hora.toLowerCase()}.`}
+const DIAS_CURTOS=[[1,"Seg"],[2,"Ter"],[3,"Qua"],[4,"Qui"],[5,"Sex"],[6,"Sáb"],[0,"Dom"]];
+const diasHTML=k=>`<div class="dias" aria-label="${esc(SERVICOS[k].quando)}">${DIAS_CURTOS.map(([d,n])=>`<span class="${SERVICOS[k].dias.includes(d)?"tem":""}${d===HOJE?" hoje":""}">${n}</span>`).join("")}</div>`;
+const servicoDoPedido=()=>{const k=Object.keys(sel)[0];return k?PRATOS[k].cat.servico:null};
 document.querySelectorAll("[data-pill]").forEach(el=>{const k=el.dataset.pill;el.textContent=pillTxt(k);el.classList.toggle("on",ativo(k))});
 
 /* ---------- seleção (fica só neste aparelho) ---------- */
@@ -385,7 +421,14 @@ let bairro="";try{bairro=localStorage.getItem("nice-bairro")||""}catch(e){}
 if(bairro&&bairro!==OUTRO&&!(bairro in BAIRROS))bairro="";
 let cli={nome:"",rua:"",comp:"",pag:""};try{Object.assign(cli,JSON.parse(localStorage.getItem("nice-cliente")||"{}")||{})}catch(e){}
 function salvar(){try{localStorage.setItem("nice-pedido",JSON.stringify(sel));localStorage.setItem("nice-obs",obs);localStorage.setItem("nice-bairro",bairro);localStorage.setItem("nice-cliente",JSON.stringify(cli))}catch(e){}}
-function mudar(id,d){sel[id]=Math.max(0,(sel[id]||0)+d);if(!sel[id])delete sel[id];salvar();atualizar()}
+function mudar(id,d){const sv=PRATOS[id].cat.servico,atual=servicoDoPedido();
+  if(d>0&&atual&&atual!==sv){avisoMistura(id,d,atual,sv);return false}
+  sel[id]=Math.max(0,(sel[id]||0)+d);if(!sel[id])delete sel[id];salvar();atualizar();return true}
+function avisoMistura(id,d,atual,novo){let t=document.getElementById("toast");if(!t){t=document.createElement("div");t.id="toast";t.className="toast";t.setAttribute("role","alert");document.body.appendChild(t)}
+  t.innerHTML=`<p><b>Seu pedido é do ${esc(SERVICOS[atual].titulo)}.</b> O almoço e as massas saem em dias e horários diferentes, então faça um pedido de cada vez.</p>
+    <div class="toast-acoes"><button type="button" class="btn" id="t-trocar">Trocar para ${esc(SERVICOS[novo].titulo)}</button><button type="button" class="limpar" id="t-manter">Manter meu pedido</button></div>`;
+  t.hidden=false;document.getElementById("t-manter").onclick=()=>{t.hidden=true};
+  document.getElementById("t-trocar").onclick=()=>{t.hidden=true;sel={};mudar(id,d)}}
 function atualizar(){
   const qt=Object.values(sel).reduce((a,b)=>a+b,0);
   document.getElementById("barra").hidden=!qt;
@@ -403,7 +446,8 @@ function textoPedido(){
   else if(bairro)fim+=`\n\nEntrega (${bairro}): ${tx!=null?brl(tx):"a combinar"}`;
   const ent=[cli.nome.trim()&&`Nome: ${cli.nome.trim()}`,cli.rua.trim()&&`Endereço: ${cli.rua.trim()}`,cli.comp.trim()&&`Complemento/referência: ${cli.comp.trim()}`,bairro&&`Bairro: ${bairro}`,cli.pag&&`Pagamento: ${cli.pag}`].filter(Boolean);
   if(ent.length)fim+=`\n\n*Entrega*\n${ent.join("\n")}`;
-  const cab=linhas.length?`Olá, NICE CAFÉ! Quero fazer um pedido:\n${linhas.join("\n")}`:`Olá, NICE CAFÉ! Vim pelo cardápio digital e quero fazer um pedido.`;
+  const svp=servicoDoPedido();
+  const cab=linhas.length?`Olá, NICE CAFÉ! Quero fazer um pedido do *${SERVICOS[svp].titulo}*:\n${linhas.join("\n")}`:`Olá, NICE CAFÉ! Vim pelo cardápio digital e quero fazer um pedido.`;
   return`${cab}${fim}${obs.trim()?`\n\nObservações: ${obs.trim()}`:""}`;
 }
 
@@ -438,10 +482,15 @@ function catHTML(c){return`
     ${c.descricao?`<p class="cat-desc">${esc(c.descricao)}</p>`:""}
     <div class="grade${c.pratos.length===1?" um":""}">${c.pratos.map(cardHTML).join("")}</div>
   </section>`}
-main.innerHTML=Object.keys(SERVICOS).map(k=>{const sv=SERVICOS[k];const on=ativo(k);return`
-  <div class="turno${on?"":" fechado"}" id="turno-${k}">
-    <div class="turno-head"><div><h2>${esc(sv.titulo)}</h2><p>${esc(sv.quando)}</p></div><span class="pill${on?" on":""}">${pillTxt(k)}</span></div>
-    <p class="aviso-fechado">Hoje é ${NOMES_DIA[HOJE]} e não tem ${esc(sv.titulo.toLowerCase())}. Volta ${proximoDia(k)}${k==="almoco"?" a partir das 10h":" às 16h"}.</p>
+main.innerHTML=Object.keys(SERVICOS).map((k,i)=>{const sv=SERVICOS[k];const on=ativo(k);return`${i?`<p class="separa"><span>Atenção: almoço e massas têm dias e horários diferentes</span></p>`:""}
+  <div class="turno turno-${k}${on?"":" fechado"}" id="turno-${k}">
+    <div class="turno-head">
+      <span class="t-ico" aria-hidden="true">${sv.icone}</span>
+      <div class="t-txt"><span class="t-sub">${esc(sv.sub)}</span><h2>${esc(sv.titulo)}</h2></div>
+      <span class="pill${on?" on":""}">${pillTxt(k)}</span>
+      <div class="t-quando">${diasHTML(k)}<span class="t-hora">🕒 ${esc(sv.hora)}</span></div>
+    </div>
+    <p class="aviso-fechado">${avisoTxt(k)}</p>
     <div class="turno-corpo">${CARDAPIO.filter(c=>c.servico===k).map(c=>c.tipo==="almoco"?almocoHTML(c):catHTML(c)).join("")}</div>
   </div>`}).join("");
 main.querySelectorAll(".turno.fechado button").forEach(b=>{b.disabled=true;b.tabIndex=-1});
@@ -469,7 +518,7 @@ function abrirPrato(id){
     const n=document.getElementById("q-n");
     document.getElementById("q-menos").onclick=()=>{q=Math.max(1,q-1);n.textContent=q};
     document.getElementById("q-mais").onclick=()=>{q++;n.textContent=q};
-    document.getElementById("q-add").onclick=()=>{mudar(id,q);abrirPedido()};
+    document.getElementById("q-add").onclick=()=>{if(mudar(id,q))abrirPedido();else fechar()};
   });
 }
 let numEscolhido=0;
@@ -478,6 +527,7 @@ function abrirPedido(){
   abrir(`
     <div class="alca"></div>
     <h3 class="p-nome" id="painel-titulo">Seu pedido</h3>
+    ${servicoDoPedido()?`<p class="ped-turno turno-${servicoDoPedido()}">${SERVICOS[servicoDoPedido()].icone} Pedido do <b>${esc(SERVICOS[servicoDoPedido()].titulo)}</b> · ${esc(SERVICOS[servicoDoPedido()].quando)}</p>`:""}
     ${ids.length?"":`<div class="vazio"><p>Você ainda não escolheu nenhum prato.</p><button class="btn" type="button" id="ver-pratos">Escolher pratos</button><p class="dica">Ou preencha a entrega abaixo e combine o pedido direto no WhatsApp.</p></div>`}
     <ul class="lista">${ids.map(k=>{const p=PRATOS[k];return`<li>
       <img class="mini" src="${esc(p.foto)}" alt="">
