@@ -296,6 +296,11 @@ footer{margin-top:28px;color:var(--muted);font-size:.82rem;text-align:center}
 .th{grid-template-columns:1fr}.th .pill{grid-column:1;grid-row:auto;justify-self:start;margin-top:4px}
 .h1-logo{margin:0;line-height:0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .copy{margin:14px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:.78rem}.copy a{color:var(--accent-hi);text-decoration:none;font-weight:600}.copy a:hover{text-decoration:underline}
+.duvida{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-size:.9rem;line-height:1.3;
+  border:1px solid rgba(37,211,102,.55);background:rgba(37,211,102,.08);border-radius:14px;padding:11px 14px;max-width:100%}
+.duvida svg{width:22px;height:22px;flex:none;fill:var(--zap)}.duvida b{color:var(--zap);font-weight:700}
+.duvida:hover{background:rgba(37,211,102,.16)}
+.duvida.dia{margin-top:14px;width:100%}.duvida span{text-align:left}
 .limpar{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;padding:6px 0}
 </style>
 
@@ -332,6 +337,7 @@ footer{margin-top:28px;color:var(--muted);font-size:.82rem;text-align:center}
     <div class="xadrez" aria-hidden="true"></div>
     <span class="caps">Uai, bateu a fome?</span>
     <div class="ctas-zap" id="ctas-zap"></div>
+    <a class="duvida rodape" id="falar-zap" target="_blank" rel="noopener"></a>
     <span class="caps peca">Pede aí, sô! Chega quentinho.</span>
     <div class="local">
       <span class="end"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg><span><b>Rua General Osório, 222</b><small>Centro · próximo à Av. Getúlio Vargas · Patos de Minas</small></span></span>
@@ -507,6 +513,7 @@ main.innerHTML=Object.keys(SERVICOS).map((k,i)=>{const sv=SERVICOS[k];const on=a
     </div>
     <p class="aviso-fechado">${avisoTxt(k)}</p>
     <div class="turno-corpo">${CARDAPIO.filter(c=>c.servico===k).map(c=>c.tipo==="almoco"?almocoHTML(c):catHTML(c)).join("")}</div>
+    ${k==="almoco"?`<a class="duvida dia" data-pergunta="Olá, NICE CAFÉ! Qual é o cardápio do dia hoje?" target="_blank" rel="noopener">${ZAP_ICO}<span>Qual é a mistura de hoje? <b>Pergunte no WhatsApp</b></span></a>`:""}
   </div>`}).join("");
 main.querySelectorAll(".turno.fechado button").forEach(b=>{b.disabled=true;b.tabIndex=-1});
 main.querySelectorAll(".turno.fechado .card").forEach(c=>{c.tabIndex=-1;c.setAttribute("aria-disabled","true")});
@@ -595,6 +602,9 @@ const SAUDACAO="Olá, NICE CAFÉ! Vim pelo cardápio digital e quero fazer um pe
 const cta=document.getElementById("cta-zap");cta.innerHTML=ZAP_ICO+"Peça agora no WhatsApp";
 document.getElementById("ctas-zap").innerHTML=LOJA.whatsapp.map(w=>`<a class="cta">${ZAP_ICO}${w.ddd} ${w.numero.slice(0,5)}-${w.numero.slice(5)}</a>`).join("");
 const fab=document.getElementById("fab");fab.innerHTML=ZAP_ICO;
+const PERGUNTA="Olá, NICE CAFÉ! Vim pelo cardápio digital e quero tirar uma dúvida.";
+const fz=document.getElementById("falar-zap");fz.innerHTML=ZAP_ICO+"<span>Só quer perguntar algo? <b>Fale direto com a gente</b></span>";fz.href=zapLink(LOJA.whatsapp[0],PERGUNTA);
+document.querySelectorAll(".duvida[data-pergunta]").forEach(a=>a.href=zapLink(LOJA.whatsapp[0],a.dataset.pergunta));
 document.querySelectorAll("#cta-zap,#ctas-zap .cta,#fab").forEach(a=>{a.href="#pedido";a.removeAttribute("target");a.onclick=e=>{e.preventDefault();abrirPedido()}});
 const itensFaixa=["🍛 Almoço de <b>segunda a sexta</b>, a partir das <b>10h</b>","Marmitex P <b>R$ 10</b> · M <b>R$ 15</b>","🔥 Massas <b>segunda, quarta e sexta</b>","Das <b>16h às 23h</b>","Macarrão no <b>pote de 500 g</b>","Somente <b>delivery</b>","Peça pelo <b>WhatsApp</b>"];
 try{document.getElementById("ano").textContent=new Date().getFullYear()}catch(e){}
