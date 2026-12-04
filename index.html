@@ -314,7 +314,7 @@ footer{margin-top:28px;color:var(--muted);font-size:.82rem;text-align:center}
         <a class="th" href="#turno-almoco" data-servico="almoco"><span class="th-nome">☀️ Almoço · Marmitex</span><span class="th-quando">Segunda a sexta · a partir das 10h</span><span class="pill" data-pill="almoco"></span></a>
         <a class="th" href="#turno-noite" data-servico="noite"><span class="th-nome">🌙 Massas e Biro Biro</span><span class="th-quando">Segunda, quarta e sexta · 16h às 23h</span><span class="pill" data-pill="noite"></span></a>
       </div>
-      <span class="taxa"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M9 17h6l2-6h-5l-2-4H6M15 7h3l2 4"/></svg><span><b>Somente delivery</b> · entrega a partir de R$ 5, calculada pelo bairro no pedido</span></span>
+      <span class="taxa"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M9 17h6l2-6h-5l-2-4H6M15 7h3l2 4"/></svg><span><b>Somente delivery</b> · entrega a partir de R$ 10, calculada pelo bairro no pedido</span></span>
       <a class="end" href="https://www.google.com/maps/search/?api=1&query=Rua%20General%20Os%C3%B3rio%2C%20222%2C%20Patos%20de%20Minas%20-%20MG" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg><span><b>Rua General Osório, 222</b><small>Centro · próximo à Av. Getúlio Vargas · Patos de Minas</small></span></a>
       <div class="ctas"><a class="cta" id="cta-zap" target="_blank" rel="noopener"></a><a class="ver" href="#cardapio">Ver cardápio ↓</a></div>
     </div>
@@ -362,10 +362,10 @@ const LOJA = {
 /* TAXA DE ENTREGA POR BAIRRO (distância de moto pelo mapa OpenStreetMap, saindo da Rua General Osório, 222, Centro)
    Para mudar um valor, troque o número da faixa. Para incluir um bairro, escreva o nome na lista da faixa. */
 const ENTREGA = [
-  { taxa:5,  faixa:"até 2,5 km", bairros:["Antônio Caixeta","Centro","Vila Garcia","Jardim Recanto","Sobradinho","Santo Antônio","Abner Afonso","Rosário","Jardim Califórnia","Aurélio Caixeta","Boa Vista","Lagoinha"] },
-  { taxa:7,  faixa:"2,5 a 4 km", bairros:["Guanabara","Brasil","Sebastião Amorim","Lagoa Grande","Nossa Senhora das Graças","Copacabana","Caiçaras","Várzea","Jardim Panorâmico","Novo Horizonte","Alto Caiçaras","Santa Terezinha","Laranjeiras","Cristo Redentor","Padre Eustáquio","Jardim Paulistano","Alto da Colina"] },
-  { taxa:10, faixa:"4 a 5,5 km", bairros:["Nossa Senhora Aparecida","Nova Floresta","Cidade Nova","Vila Rosa","Alvorada","Jardim Esperança","Afonso Queiroz","Morada do Sol","Ipanema"] },
-  { taxa:12, faixa:"5,5 a 9 km", bairros:["Coração Eucarístico","Nossa Senhora de Fátima","Bela Vista","Barreiro","Residencial Gramado","Planalto","Campos Elíseos"] }
+  { taxa:10, faixa:"até 2,5 km", bairros:["Antônio Caixeta","Centro","Vila Garcia","Jardim Recanto","Sobradinho","Santo Antônio","Abner Afonso","Rosário","Jardim Califórnia","Aurélio Caixeta","Boa Vista","Lagoinha"] },
+  { taxa:12, faixa:"2,5 a 4 km", bairros:["Guanabara","Brasil","Sebastião Amorim","Lagoa Grande","Nossa Senhora das Graças","Copacabana","Caiçaras","Várzea","Jardim Panorâmico","Novo Horizonte","Alto Caiçaras","Santa Terezinha","Laranjeiras","Cristo Redentor","Padre Eustáquio","Jardim Paulistano","Alto da Colina"] },
+  { taxa:14, faixa:"4 a 5,5 km", bairros:["Nossa Senhora Aparecida","Nova Floresta","Cidade Nova","Vila Rosa","Alvorada","Jardim Esperança","Afonso Queiroz","Morada do Sol","Ipanema"] },
+  { taxa:16, faixa:"5,5 a 9 km", bairros:["Coração Eucarístico","Nossa Senhora de Fátima","Bela Vista","Barreiro","Residencial Gramado","Planalto","Campos Elíseos"] }
 ];
 const BAIRROS={};ENTREGA.forEach(f=>f.bairros.forEach(b=>BAIRROS[b]=f.taxa));
 const OUTRO="Outro bairro";
