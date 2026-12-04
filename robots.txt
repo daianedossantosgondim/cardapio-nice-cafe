@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.geio.tech/gestaointeligente/nicecafe/sitemap.xml
+Sitemap: https://www.geio.tech/gestaointeligente/nicemarmitas/sitemap.xml

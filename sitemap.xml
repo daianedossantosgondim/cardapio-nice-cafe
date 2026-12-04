@@ -1,19 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://www.geio.tech/gestaointeligente/nicecafe/</loc>
+    <loc>https://www.geio.tech/gestaointeligente/nicemarmitas/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <image:image><image:loc>https://www.geio.tech/gestaointeligente/nicecafe/destaque-carbonara.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.geio.tech/gestaointeligente/nicecafe/marmitex-dia.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.geio.tech/gestaointeligente/nicecafe/prato-carbonara.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.geio.tech/gestaointeligente/nicecafe/prato-amatriciana.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.geio.tech/gestaointeligente/nicecafe/prato-alfredo.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.geio.tech/gestaointeligente/nicecafe/prato-biro-biro.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.geio.tech/gestaointeligente/nicemarmitas/marmitex-dia.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.geio.tech/gestaointeligente/nicemarmitas/fundo-comida-caseira.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://www.geio.tech/gestaointeligente/nicecafe/privacidade.html</loc>
+    <loc>https://www.geio.tech/gestaointeligente/nicemarmitas/privacidade.html</loc>
     <lastmod>2026-12-04</lastmod>
     <priority>0.3</priority>
   </url>
